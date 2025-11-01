@@ -1,0 +1,150 @@
+[
+  {
+    "name": "get_video_devices",
+    "description": "获取视频设备列表\n\nArgs:\n    device_type: 设备类型过滤（可选），取值为ip_camera、nvr\n    status: 设备状态过滤（可选），取值为在线用online或离线用offline\n    keyword: 关键词搜索（可选）\n    headers: 请求头信息（由FastMCP框架自动传入）\n\nReturns:\n    dict: 设备列表信息\n",
+    "inputSchema": {
+      "properties": {
+        "device_type": {
+          "default": null,
+          "title": "device_type",
+          "type": "string"
+        },
+        "status": {
+          "default": null,
+          "title": "status",
+          "type": "string"
+        },
+        "keyword": {
+          "default": null,
+          "title": "keyword",
+          "type": "string"
+        },
+        "headers": {
+          "default": null,
+          "title": "headers",
+          "type": "string"
+        }
+      },
+      "title": "get_video_devicesArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_device_details",
+    "description": "获取设备详细信息\n\nArgs:\n    device_id: 设备ID\n    headers: 请求头信息（由FastMCP框架自动传入）\n\nReturns:\n    dict: 设备详细信息\n",
+    "inputSchema": {
+      "properties": {
+        "device_id": {
+          "title": "Device Id",
+          "type": "string"
+        },
+        "headers": {
+          "default": null,
+          "title": "headers",
+          "type": "string"
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "title": "get_device_detailsArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "start_live_preview",
+    "description": "开始实时预览\n\nArgs:\n    device_id: 设备ID\n    stream_type: 流类型（main/sub，默认main）\n    headers: 请求头信息（由FastMCP框架自动传入）\n\nReturns:\n    dict: 预览URL和状态信息\n",
+    "inputSchema": {
+      "properties": {
+        "device_id": {
+          "title": "Device Id",
+          "type": "string"
+        },
+        "stream_type": {
+          "default": "main",
+          "title": "Stream Type",
+          "type": "string"
+        },
+        "headers": {
+          "default": null,
+          "title": "headers",
+          "type": "string"
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "title": "start_live_previewArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "playback_recording",
+    "description": "回放录像\n\nArgs:\n    device_id: 设备ID\n    start_time: 开始时间（ISO格式）\n    end_time: 结束时间（ISO格式）\n    stream_type: 流类型（main/sub，默认main）\n    headers: 请求头信息（由FastMCP框架自动传入）\n\nReturns:\n    dict: 回放URL和状态信息\n",
+    "inputSchema": {
+      "properties": {
+        "device_id": {
+          "title": "Device Id",
+          "type": "string"
+        },
+        "start_time": {
+          "title": "Start Time",
+          "type": "string"
+        },
+        "end_time": {
+          "title": "End Time",
+          "type": "string"
+        },
+        "stream_type": {
+          "default": "main",
+          "title": "Stream Type",
+          "type": "string"
+        },
+        "headers": {
+          "default": null,
+          "title": "headers",
+          "type": "string"
+        }
+      },
+      "required": [
+        "device_id",
+        "start_time",
+        "end_time"
+      ],
+      "title": "playback_recordingArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_stream_url",
+    "description": "获取视频流地址\n\nArgs:\n    device_id: 设备ID\n    protocol: 协议类型（rtsp/http，默认rtsp）\n    stream_type: 流类型（main/sub，默认main）\n    headers: 请求头信息（由FastMCP框架自动传入）\n\nReturns:\n    dict: 视频流地址和相关信息\n",
+    "inputSchema": {
+      "properties": {
+        "device_id": {
+          "title": "Device Id",
+          "type": "string"
+        },
+        "protocol": {
+          "default": "rtsp",
+          "title": "Protocol",
+          "type": "string"
+        },
+        "stream_type": {
+          "default": "main",
+          "title": "Stream Type",
+          "type": "string"
+        },
+        "headers": {
+          "default": null,
+          "title": "headers",
+          "type": "string"
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "title": "get_stream_urlArguments",
+      "type": "object"
+    }
+  }
+]

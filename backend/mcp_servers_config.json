@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "视频系统": {
+      "url": "http://127.0.0.1:5005/mcp",
+      "headers": {
+        "Authorization": "Bearer mcp_video_api_key_2024"
+      }
+    }
+  }
+}

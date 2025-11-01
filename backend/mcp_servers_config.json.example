@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "default": {
+      "url": "http://localhost:5005/mcp",
+      "timeout": 30
+    },
+    "video_analyzer": {
+      "url": "http://localhost:5006/mcp",
+      "timeout": 60
+    },
+    "text_analyzer": {
+      "url": "http://localhost:5007/mcp",
+      "timeout": 30
+    }
+  }
+}

@@ -1,0 +1,154 @@
+POST /mcp HTTP/1.1
+accept: application/json, text/event-stream
+accept-encoding: gzip, deflate, br
+content-length: 225
+content-type: application/json
+user-agent: node-fetch
+Host: 10.10.44.24:5005
+Connection: keep-alive
+
+{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{"sampling":{},"elicitation":{},"roots":{"listChanged":true}},"clientInfo":{"name":"inspector-client","version":"0.17.2"}}}
+
+HTTP/1.1 200 OK
+date: Thu, 30 Oct 2025 10:11:30 GMT
+server: uvicorn
+cache-control: no-cache, no-transform
+connection: keep-alive
+content-type: text/event-stream
+mcp-session-id: 8a5131bfa74a454aa563899dc1f7759a
+x-accel-buffering: no
+Transfer-Encoding: chunked
+
+event: message
+data: {"jsonrpc":"2.0","id":0,"result":{"protocolVersion":"2025-06-18","capabilities":{"experimental":{},"prompts":{"listChanged":false},"resources":{"subscribe":false,"listChanged":false},"tools":{"listChanged":false}},"serverInfo":{"name":"video_server","version":"1.19.0"}}}
+
+
+POST /mcp HTTP/1.1
+accept: application/json, text/event-stream
+accept-encoding: gzip, deflate, br
+content-length: 54
+content-type: application/json
+mcp-protocol-version: 2025-06-18
+mcp-session-id: 8a5131bfa74a454aa563899dc1f7759a
+user-agent: node-fetch
+Host: 10.10.44.24:5005
+Connection: keep-alive
+
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+HTTP/1.1 202 Accepted
+date: Thu, 30 Oct 2025 10:11:30 GMT
+server: uvicorn
+content-type: application/json
+mcp-session-id: 8a5131bfa74a454aa563899dc1f7759a
+content-length: 0
+
+
+GET /mcp HTTP/1.1
+accept: text/event-stream
+accept-encoding: gzip, deflate, br
+mcp-protocol-version: 2025-06-18
+mcp-session-id: 8a5131bfa74a454aa563899dc1f7759a
+user-agent: node-fetch
+Host: 10.10.44.24:5005
+Connection: keep-alive
+
+
+HTTP/1.1 200 OK
+date: Thu, 30 Oct 2025 10:11:30 GMT
+server: uvicorn
+cache-control: no-cache, no-transform
+connection: keep-alive
+content-type: text/event-stream
+mcp-session-id: 8a5131bfa74a454aa563899dc1f7759a
+x-accel-buffering: no
+Transfer-Encoding: chunked
+
+: ping - 2025-10-30 10:11:46.026729+00:00
+
+: ping - 2025-10-30 10:12:02.989758+00:00
+
+以下为tools获取与调用
+
+POST /mcp HTTP/1.1
+accept: application/json, text/event-stream
+accept-encoding: gzip, deflate, br
+content-length: 85
+content-type: application/json
+mcp-protocol-version: 2025-06-18
+mcp-session-id: 8a5131bfa74a454aa563899dc1f7759a
+user-agent: node-fetch
+Host: 10.10.44.24:5005
+Connection: keep-alive
+
+{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{"progressToken":1}}}
+
+HTTP/1.1 200 OK
+date: Thu, 30 Oct 2025 11:13:55 GMT
+server: uvicorn
+cache-control: no-cache, no-transform
+connection: keep-alive
+content-type: text/event-stream
+mcp-session-id: 8a5131bfa74a454aa563899dc1f7759a
+x-accel-buffering: no
+Transfer-Encoding: chunked
+
+event: message
+data: {"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"get_video_devices","description":"........................\n\nArgs:\n    device_type: ..............................\n    status: ..............................\n    keyword: ...........................\n    headers: .....................FastMCP.....................\n\nReturns:\n    dict: ..................\n","inputSchema":{"properties":{"device_type":{"default":null,"title":"device_type","type":"string"},"status":{"default":null,"title":"status","type":"string"},"keyword":{"default":null,"title":"keyword","type":"string"},"headers":{"default":null,"title":"headers","type":"string"}},"title":"get_video_devicesArguments","type":"object"}},{"name":"get_device_details","description":"........................\n\nArgs:\n    device_id: ......ID\n    headers: .....................FastMCP.....................\n\nReturns:\n    dict: ..................\n","inputSchema":{"properties":{"device_id":{"title":"Device Id","type":"string"},"headers":{"default":null,"title":"headers","type":"string"}},"required":["device_id"],"title":"get_device_detailsArguments","type":"object"}},{"name":"start_live_preview","description":"..................\n\nArgs:\n    device_id: ......ID\n    stream_type: ............main/sub.........main...\n    headers: .....................FastMCP.....................\n\nReturns:\n    dict: ......URL...............\n","inputSchema":{"properties":{"device_id":{"title":"Device Id","type":"string"},"stream_type":{"default":"main","title":"Stream Type","type":"string"},"headers":{"default":null,"title":"headers","type":"string"}},"required":["device_id"],"title":"start_live_previewArguments","type":"object"}},{"name":"playback_recording","description":"............\n\nArgs:\n    device_id: ......ID\n    start_time: ...............ISO.........\n    end_time: ...............ISO.........\n    stream_type: ............main/sub.........main...\n    headers: .....................FastMCP.....................\n\nReturns:\n    dict: ......URL...............\n","inputSchema":{"properties":{"device_id":{"title":"Device Id","type":"string"},"start_time":{"title":"Start Time","type":"string"},"end_time":{"title":"End Time","type":"string"},"stream_type":{"default":"main","title":"Stream Type","type":"string"},"headers":{"default":null,"title":"headers","type":"string"}},"required":["device_id","start_time","end_time"],"title":"playback_recordingArguments","type":"object"}},{"name":"get_stream_url","description":".....................\n\nArgs:\n    device_id: ......ID\n    protocol: ...............rtsp/http.........rtsp...\n    stream_type: ............main/sub.........main...\n    headers: .....................FastMCP.....................\n\nReturns:\n    dict: ..............................\n","inputSchema":{"properties":{"device_id":{"title":"Device Id","type":"string"},"protocol":{"default":"rtsp","title":"Protocol","type":"string"},"stream_type":{"default":"main","title":"Stream Type","type":"string"},"headers":{"default":null,"title":"headers","type":"string"}},"required":["device_id"],"title":"get_stream_urlArguments","type":"object"}}]}}
+
+
+POST /mcp HTTP/1.1
+accept: application/json, text/event-stream
+accept-encoding: gzip, deflate, br
+content-length: 189
+content-type: application/json
+mcp-protocol-version: 2025-06-18
+mcp-session-id: 8a5131bfa74a454aa563899dc1f7759a
+user-agent: node-fetch
+Host: 10.10.44.24:5005
+Connection: keep-alive
+
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"_meta":{"progressToken":2},"name":"get_video_devices","arguments":{"device_type":null,"status":null,"keyword":null,"headers":null}}}
+
+HTTP/1.1 200 OK
+date: Thu, 30 Oct 2025 11:13:59 GMT
+server: uvicorn
+cache-control: no-cache, no-transform
+connection: keep-alive
+content-type: text/event-stream
+mcp-session-id: 8a5131bfa74a454aa563899dc1f7759a
+x-accel-buffering: no
+Transfer-Encoding: chunked
+
+event: message
+data: {"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"Error executing tool get_video_devices: ...........................: HTTPConnectionPool(host='localhost', port=8001): Max retries exceeded with url: /api/devices (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000024B648B4EC0>: Failed to establish a new connection: [WinError 10061] ...................................................'))"}],"isError":true}}
+
+
+成功的请求
+POST /mcp HTTP/1.1
+accept: application/json, text/event-stream
+accept-encoding: gzip, deflate, br
+content-length: 189
+content-type: application/json
+mcp-protocol-version: 2025-06-18
+mcp-session-id: 8a5131bfa74a454aa563899dc1f7759a
+user-agent: node-fetch
+Host: 10.10.44.24:5005
+Connection: keep-alive
+
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"_meta":{"progressToken":2},"name":"get_video_devices","arguments":{"device_type":null,"status":null,"keyword":null,"headers":null}}}
+
+
+HTTP/1.1 200 OK
+date: Fri, 31 Oct 2025 07:52:00 GMT
+server: uvicorn
+cache-control: no-cache, no-transform
+connection: keep-alive
+content-type: text/event-stream
+mcp-session-id: 8a5131bfa74a454aa563899dc1f7759a
+x-accel-buffering: no
+Transfer-Encoding: chunked
+
+event: message
+data: {"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"{\n  \"devices\": [\n    {\n      \"device_id\": \"ca001\",\n      \"ip_address\": \"192.168.1.101\",\n      \"name\": \".....................\",\n      \"type\": \"ip_camera\",\n      \"status\": \"online\",\n      \"location\": \"............\",\n      \"model\": \"Hikvision DS-2CD2042WD-I\",\n      \"resolution\": \"1080p\",\n      \"last_online\": \"2024-01-15 10:30:00\",\n      \"manufacturer\": \"Hikvision\",\n      \"port\": 554,\n      \"rtsp_url\": \"rtsp://192.168.1.101:554/stream1\",\n      \"http_url\": \"http://192.168.1.101:80\",\n      \"firmware_version\": \"V5.4.5\"\n    },\n    {\n      \"device_id\": \"ca002\",\n      \"ip_address\": \"192.168.1.102\",\n      \"name\": \".....................\",\n      \"type\": \"ip_camera\",\n      \"status\": \"online\",\n      \"location\": \"............\",\n      \"model\": \"Dahua IPC-HDW1431TMP-AS\",\n      \"resolution\": \"4K\",\n      \"last_online\": \"2024-01-15 10:30:00\",\n      \"manufacturer\": \"Dahua\",\n      \"port\": 554,\n      \"rtsp_url\": \"rtsp://192.168.1.102:554/stream1\",\n      \"http_url\": \"http://192.168.1.102:80\",\n      \"firmware_version\": \"V2.800.0000000.28.R.20190805\"\n    },\n    {\n      \"device_id\": \"ca003\",\n      \"ip_address\": \"192.168.1.103\",\n      \"name\": \"...............\",\n      \"type\": \"ip_camera\",\n      \"status\": \"offline\",\n      \"location\": \"............\",\n      \"model\": \"Axis P3225-LVE Mk III\",\n      \"resolution\": \"1080p\",\n      \"last_online\": \"2024-01-15 09:15:00\",\n      \"manufacturer\": \"Axis\",\n      \"port\": 554,\n      \"rtsp_url\": \"rtsp://192.168.1.103:554/stream1\",\n      \"http_url\": \"http://192.168.1.103:80\",\n      \"firmware_version\": \"9.80.1\"\n    },\n    {\n      \"device_id\": \"nv001\",\n      \"ip_address\": \"192.168.1.201\",\n      \"name\": \"......NVR\",\n      \"type\": \"nvr\",\n      \"status\": \"online\",\n      \"location\": \"............\",\n      \"model\": \"Hikvision DS-7732NI-K4\",\n      \"resolution\": \"4K\",\n      \"last_online\": \"2024-01-15 10:30:00\",\n      \"manufacturer\": \"Hikvision\",\n      \"port\": 554,\n      \"rtsp_url\": \"rtsp://192.168.1.201:554/stream1\",\n      \"http_url\": \"http://192.168.1.201:80\",\n      \"firmware_version\": \"V4.30.000\",\n      \"channels\": 32\n    },\n    {\n      \"device_id\": \"nv002\",\n      \"ip_address\": \"192.168.1.202\",\n      \"name\": \".........NVR\",\n      \"type\": \"nvr\",\n      \"status\": \"online\",\n      \"location\": \"...............\",\n      \"model\": \"Dahua NVR4232-4KS2\",\n      \"resolution\": \"4K\",\n      \"last_online\": \"2024-01-15 10:30:00\",\n      \"manufacturer\": \"Dahua\",\n      \"port\": 554,\n      \"rtsp_url\": \"rtsp://192.168.1.202:554/stream1\",\n      \"http_url\": \"http://192.168.1.202:80\",\n      \"firmware_version\": \"V3.216.0000000.42.R.20200731\",\n      \"channels\": 32\n    },\n    {\n      \"device_id\": \"ca004\",\n      \"ip_address\": \"192.168.1.104\",\n      \"name\": \"...............1\",\n      \"type\": \"ip_camera\",\n      \"status\": \"online\",\n      \"location\": \"1.........\",\n      \"model\": \"Hikvision DS-2CD2045FWD-I\",\n      \"resolution\": \"1080p\",\n      \"last_online\": \"2024-01-15 10:29:00\",\n      \"manufacturer\": \"Hikvision\",\n      \"port\": 554,\n      \"rtsp_url\": \"rtsp://192.168.1.104:554/stream1\",\n      \"http_url\": \"http://192.168.1.104:80\",\n      \"firmware_version\": \"V5.4.5\"\n    },\n    {\n      \"device_id\": \"ca005\",\n      \"ip_address\": \"192.168.1.105\",\n      \"name\": \"...............2\",\n      \"type\": \"ip_camera\",\n      \"status\": \"online\",\n      \"location\": \"2.........\",\n      \"model\": \"Hikvision DS-2CD2045FWD-I\",\n      \"resolution\": \"1080p\",\n      \"last_online\": \"2024-01-15 10:29:00\",\n      \"manufacturer\": \"Hikvision\",\n      \"port\": 554,\n      \"rtsp_url\": \"rtsp://192.168.1.105:554/stream1\",\n      \"http_url\": \"http://192.168.1.105:80\",\n      \"firmware_version\": \"V5.4.5\"\n    },\n    {\n      \"device_id\": \"ca006\",\n      \"ip_address\": \"192.168.1.106\",\n      \"name\": \"...............3\",\n      \"type\": \"ip_camera\",\n      \"status\": \"online\",\n      \"location\": \"3.........\",\n      \"model\": \"Dahua IPC-HDW1431TMP-AS\",\n      \"resolution\": \"1080p\",\n      \"last_online\": \"2024-01-15 10:30:00\",\n      \"manufacturer\": \"Dahua\",\n      \"port\": 554,\n      \"rtsp_url\": \"rtsp://192.168.1.106:554/stream1\",\n      \"http_url\": \"http://192.168.1.106:80\",\n      \"firmware_version\": \"V2.800.0000000.28.R.20190805\"\n    },\n    {\n      \"device_id\": \"ca007\",\n      \"ip_address\": \"192.168.1.107\",\n      \"name\": \".....................\",\n      \"type\": \"ip_camera\",\n      \"status\": \"online\",\n      \"location\": \"............\",\n      \"model\": \"Axis P3224-LV Mk III\",\n      \"resolution\": \"4K\",\n      \"last_online\": \"2024-01-15 10:30:00\",\n      \"manufacturer\": \"Axis\",\n      \"port\": 554,\n      \"rtsp_url\": \"rtsp://192.168.1.107:554/stream1\",\n      \"http_url\": \"http://192.168.1.107:80\",\n      \"firmware_version\": \"9.80.1\"\n    },\n    {\n      \"device_id\": \"ca008\",\n      \"ip_address\": \"192.168.1.108\",\n      \"name\": \".....................\",\n      \"type\": \"ip_camera\",\n      \"status\": \"online\",\n      \"location\": \"............A\",\n      \"model\": \"Sony SNC-VB770D\",\n      \"resolution\": \"1080p\",\n      \"last_online\": \"2024-01-15 10:30:00\",\n      \"manufacturer\": \"Sony\",\n      \"port\": 554,\n      \"rtsp_url\": \"rtsp://192.168.1.108:554/stream1\",\n      \"http_url\": \"http://192.168.1.108:80\",\n      \"firmware_version\": \"V6.20\"\n    }\n  ],\n  \"total\": 10\n}"}],"isError":false}}
+
+
